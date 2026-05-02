@@ -1,0 +1,108 @@
+!DOCTYPE html
+html lang=uk
+head
+  meta charset=UTF-8
+  meta name=viewport content=width=device-width, initial-scale=1.0
+  titleRideZone Коростеньtitle
+  style
+    body { font-family Arial; margin0; background#0b0b0b; color#fff; }
+    header { background#121212; padding15px; text-aligncenter; }
+    nav a { margin0 10px; color#00ff88; text-decorationnone; font-weightbold; }
+    .container { padding20px; }
+    input, textarea { width100%; padding10px; margin10px 0; border-radius8px; bordernone; }
+    button { padding10px 20px; background#00ff88; bordernone; cursorpointer; border-radius8px; }
+    .card { background#1a1a1a; padding15px; margin10px 0; border-radius12px; }
+    .hero { backgroundurl('httpsimages.unsplash.comphoto-1518655048521-f130df041f66') centercover; height300px; displayflex; align-itemscenter; justify-contentcenter; font-size30px; font-weightbold; }
+  style
+head
+body
+
+header
+  h1прохвати Коростень h1
+  nav
+    a href=#homeГоловнаa
+    a href=#registerУчасникиa
+    a href=#newsНабори в заїздиa
+  nav
+header
+
+div class=hero
+  OFFROAD • ENDURO • ATV
+div
+
+div class=container id=home
+  h2Про спільнотуh2
+  pОрганізація активних заїздів на ендуро, квадроциклах та скутерах по Коростенському району (20-30 км). Збираємо команди, будуємо маршрути та катаємо в кайф 🔥p
+div
+
+div class=container id=register
+  h2Реєстрація учасникаh2
+  input type=text id=name placeholder=Ім'я
+  input type=text id=transport placeholder=Тип техніки (ендуроквадроскутер)
+  input type=text id=model placeholder=Модель техніки
+  input type=text id=phone placeholder=Телефон
+  button onclick=register()Приєднатисьbutton
+  div id=usersdiv
+div
+
+div class=container id=news
+  h2Набір в заїздh2
+  textarea id=newsText placeholder=Опис заїзду...textarea
+  input type=text id=route placeholder=Маршрут (наприклад Коростень → Ліс → Озеро)
+  button onclick=addNews()Створити набірbutton
+  div id=newsListdiv
+div
+
+script
+  let users = JSON.parse(localStorage.getItem('users'))  [];
+  let news = JSON.parse(localStorage.getItem('news'))  [];
+
+  function register() {
+    let name = document.getElementById('name').value;
+    let transport = document.getElementById('transport').value;
+    let model = document.getElementById('model').value;
+    let phone = document.getElementById('phone').value;
+
+    if(!name  !transport  !model  !phone) return alert('Заповни всі поля');
+
+    users.push({name, transport, model, phone});
+    localStorage.setItem('users', JSON.stringify(users));
+    displayUsers();
+  }
+
+  function displayUsers() {
+    let list = document.getElementById('users');
+    list.innerHTML = '';
+    users.forEach(u = {
+      list.innerHTML += `div class=card${u.name}  ${u.transport}  ${u.model}  ${u.phone}div`;
+    });
+  }
+
+  function addNews() {
+    let text = document.getElementById('newsText').value;
+    let route = document.getElementById('route').value;
+    if(!text  !route) return alert('Заповни всі поля');
+
+    news.push({text, route});
+    localStorage.setItem('news', JSON.stringify(news));
+    displayNews();
+  }
+
+  function displayNews() {
+    let list = document.getElementById('newsList');
+    list.innerHTML = '';
+    news.forEach(n = {
+      list.innerHTML += `div class=card
+        b🔥 Набір в заїздbbr
+        ${n.text}brbr
+        bМаршрутb ${n.route}
+      div`;
+    });
+  }
+
+  displayUsers();
+  displayNews();
+script
+
+body
+html
